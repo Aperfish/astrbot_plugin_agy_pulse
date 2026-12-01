@@ -24,7 +24,7 @@ async def test_html_escapes_data_exactly_once_and_uses_correct_options(plugin, n
     assert plugin.context.html.await_args.kwargs == {"return_url": True, "options": RENDER_OPTIONS}
     assert RENDER_OPTIONS == {
         "viewport_width": 760, "type": "jpeg", "quality": 95, "full_page": True,
-        "animations": "disabled", "timeout": 10000,
+        "animations": "disabled", "timeout": 20000,
     }
     assert escaped["entries"][0]["quote"].startswith("&lt;img src=&quot;evil&quot;")
     for autoescape in (True, False):

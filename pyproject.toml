@@ -1,6 +1,6 @@
 [project]
 name = "astrbot-plugin-agy-pulse"
-version = "1.0.0"
+version = "1.0.1"
 description = "Google Antigravity public quota reset notifications for AstrBot"
 readme = "README.md"
 requires-python = ">=3.10"

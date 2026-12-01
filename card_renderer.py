@@ -7,12 +7,18 @@ from pathlib import Path
 from time import monotonic
 import json
 
+try:
+    from astrbot.api import logger
+except ImportError:
+    import logging
+    logger = logging.getLogger(__name__)
+
 from .models import http_url
 
 TEMPLATE_PATH = Path(__file__).with_name("templates") / "agy_card.html"
 RENDER_OPTIONS = {
     "viewport_width": 760, "type": "jpeg", "quality": 95, "full_page": True,
-    "animations": "disabled", "timeout": 10000,
+    "animations": "disabled", "timeout": 20000,
 }
 
 
@@ -29,7 +35,7 @@ def escape_data(value):
 class CardRenderer:
     TTL = 60
     CAPACITY = 32
-    TIMEOUT = 12
+    TIMEOUT = 30
 
     def __init__(self, render):
         self.render = render
@@ -56,8 +62,13 @@ class CardRenderer:
                 )
                 if not http_url(url):
                     raise ValueError("render did not return a valid HTTP(S) URL")
-            except Exception:
+            except Exception as exc:
                 self._blocked_until = monotonic() + self.TTL
+                logger.warning(
+                    "AGY Pulse card render failed (%s); falling back to text for %ss",
+                    type(exc).__name__,
+                    self.TTL,
+                )
                 return None
             self._cache[key] = (monotonic() + self.TTL, url)
             if len(self._cache) > self.CAPACITY:

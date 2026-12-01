@@ -4,7 +4,7 @@
 
 <p align="center">用仿 agyresets.com 暖黄粗描边卡片，在群聊第一时间追踪 Google Antigravity 公共额度重置、预定承诺与规则预警。</p>
 
-<p align="center">AstrBot 插件 · v1.0.0 · MIT</p>
+<p align="center">AstrBot 插件 · v1.0.1 · MIT</p>
 
 ![三类通知卡片示例](assets/preview.png)
 
