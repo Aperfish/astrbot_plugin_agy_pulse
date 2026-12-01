@@ -7,9 +7,12 @@ author: Aperfish
 repo: https://github.com/Aperfish/astrbot_plugin_agy_pulse
 social_link: https://github.com/Aperfish
 license: MIT
+category: utility
 tags:
   - antigravity
   - agy
   - quota
   - monitor
   - notification
+  - 重置
+  - 额度
