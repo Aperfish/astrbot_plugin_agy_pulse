@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/pulse.svg" width="96" alt="AGY Pulse logo"></p>
+<p align="center"><img src="logo.png" width="96" alt="AGY Pulse logo"></p>
 
 <h1 align="center">AGY Pulse · Antigravity 重置脉搏</h1>
 
@@ -24,7 +24,7 @@
 https://github.com/Aperfish/astrbot_plugin_agy_pulse
 ```
 
-也可以将本仓库放入 AstrBot 的 `data/plugins/astrbot_plugin_agy_pulse` 目录，安装 `requirements.txt` 依赖后启用 **AGY Pulse｜Antigravity 重置脉搏**。
+也可以从本仓库 [Releases](https://github.com/Aperfish/astrbot_plugin_agy_pulse/releases) 下载 ZIP，通过 AstrBot 的 **从文件安装** 上传；或将本仓库放入 AstrBot 的 `data/plugins/astrbot_plugin_agy_pulse` 目录，安装 `requirements.txt` 依赖后启用 **AGY Pulse｜Antigravity 重置脉搏**。
 
 图片输出直接使用 AstrBot 已配置的 **HTML 文转图服务**，无需额外图片插件。渲染环境需具备中文字体（推荐思源黑体 / Noto Sans CJK / 微软雅黑）；若渲染不可用，插件会自动降级为完整纯文字。
 
