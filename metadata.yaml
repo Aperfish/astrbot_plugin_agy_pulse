@@ -1,0 +1,8 @@
+name: astrbot_plugin_agy_pulse
+display_name: "AGY Pulse｜Antigravity 重置脉搏"
+desc: "追踪 Google Antigravity 公共额度重置、团队承诺与规则观察，支持群通知和卡片查询。"
+short_desc: "Google Antigravity 公共额度重置追踪"
+version: v1.0.0
+author: Aperfish
+repo: https://github.com/Aperfish/astrbot_plugin_agy_pulse
+license: MIT

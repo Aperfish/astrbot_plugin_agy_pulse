@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=760">
+<title>AGY Pulse · {{ title|safe }}</title>
+<style>
+:root {
+  --paper:#fff4dd; --card:#fffdf7; --ink:#26201a; --text:#5c5347; --muted:#877b6b;
+  --blue:#3d6ef5; --yellow:#ffd84d; --pink:#ffb9cc; --sky:#a5dcff; --warm:#fff0bd;
+  --line:2px solid var(--ink); --shadow:4px 4px 0 var(--ink);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 "PingFang SC",
+  "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif; }
+.card { width:100%; max-width:760px; padding:24px 26px 25px; margin:auto; overflow-wrap:anywhere; }
+.hero, .bubble, .stat, .flag { background:var(--card); border:var(--line); box-shadow:var(--shadow); }
+.hero { position:relative; overflow:hidden; padding:21px 24px 24px; border-radius:21px; isolation:isolate; }
+.hero::before { content:""; inset:0; position:absolute; z-index:-1;
+  background:radial-gradient(circle, #a58a67 1px, transparent 1.5px) 0 0 / 11px 11px;
+  mask-image:linear-gradient(270deg, #0007, transparent 65%); }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.06em; }
+.brand small { color:var(--text); font-size:12px; letter-spacing:.06em; }
+.mark { display:grid; place-items:center; width:34px; height:34px; border:var(--line);
+  border-radius:10px; background:var(--blue); color:white; }
+.mark svg { width:23px; height:23px; }
+h1 { font-size:clamp(30px, 6vw, 43px); line-height:1.15; letter-spacing:-.04em; margin:15px 0 13px; }
+.stamp { display:inline-block; background:var(--yellow); border:var(--line); border-radius:40px;
+  padding:3px 11px; font-size:13px; font-weight:800; transform:rotate(-2deg); }
+.hero[data-tone="scheduled"] { background:var(--sky); }
+.hero[data-tone="strong"] { background:var(--pink); }
+.hero[data-tone="elevated"] { background:var(--warm); }
+.flag { border-radius:9px; padding:8px 12px; font-size:15px; font-weight:750; margin:0 0 14px; }
+.flag.test { background:var(--yellow); }
+.flag.warning { background:var(--pink); margin:15px 0 0; }
+.group, .empty, .summary { margin:14px 1px 0; color:var(--text); font-size:14px; font-weight:650; }
+.entries { margin-top:18px; display:grid; gap:14px; }
+.bubble { padding:16px 17px; border-radius:16px 16px 16px 4px; min-width:0; }
+.bubble header { display:flex; flex-wrap:wrap; column-gap:12px; row-gap:4px; align-items:center; }
+.bubble h2 { margin:0; padding:2px 9px; background:var(--yellow); border:var(--line);
+  border-radius:8px; font-size:16px; line-height:1.35; }
+.bubble[data-tone="scheduled"] h2 { background:var(--sky); }
+.bubble[data-tone="strong"] h2 { background:var(--pink); }
+.bubble[data-tone="elevated"] h2 { background:var(--warm); }
+.byline { font-size:13px; color:var(--text); font-weight:650; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:11px 0 0; list-style:none; }
+.tags li { border:1px solid var(--ink); border-radius:20px; padding:2px 8px; font-size:12px;
+  background:var(--warm); font-weight:700; }
+.tags li:nth-child(3n+1) { background:var(--sky); }
+.tags li:nth-child(3n+2) { background:var(--pink); }
+blockquote { position:relative; margin:12px 0 0; padding:8px 12px 8px 34px; background:#fff7e8;
+  border-radius:6px 12px 12px 6px; border-left:3px solid var(--blue); white-space:pre-wrap; }
+blockquote .quote-icon { position:absolute; top:12px; left:10px; width:15px; height:14px; color:var(--blue); }
+.original { font-size:14px; color:var(--text); white-space:pre-wrap; margin:8px 0 0; }
+.original strong { margin-right:.5em; }
+.facts { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:5px 10px;
+  margin:10px 0 0; font-size:14px; }
+.facts dt { font-weight:750; }
+.facts dd { margin:0; color:var(--text); white-space:pre-wrap; }
+.related { font-size:12px; color:var(--text); margin:8px 0 0; }
+.stats { display:grid; grid-template-columns:1fr 1fr 1.45fr; gap:12px; margin:17px 0 0; }
+.stat { min-width:0; border-radius:12px; padding:9px 12px; background:var(--sky); }
+.stat:nth-child(2) { background:var(--yellow); }
+.stat:nth-child(3) { background:var(--pink); }
+.stat dt { font-size:12px; color:var(--text); font-weight:750; }
+.stat dd { margin:3px 0 0; font-size:clamp(17px, 3.4vw, 23px); font-weight:850; line-height:1.2; }
+footer { margin-top:17px; padding-top:9px; border-top:1px dashed var(--muted); font-size:12px; color:var(--text); }
+footer a { color:inherit; text-decoration-thickness:1px; text-underline-offset:3px; }
+@media(max-width:470px) {
+  .card { padding:14px 14px 18px; }
+  .hero { padding:16px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stat:last-child { grid-column:1/-1; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  {% if banner %}<p class="flag test">{{ banner|safe }}</p>{% endif %}
+  <header class="hero" data-tone="{{ tone|safe }}">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h4l3-7 3 12 3-7h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="1.4" fill="currentColor"/></svg></span>
+      <span>AGY Pulse<br><small>GOOGLE ANTIGRAVITY</small></span>
+    </div>
+    <h1>{{ title|safe }}</h1>
+    <time class="stamp">{{ stamp|safe }}</time>
+  </header>
+  {% if warning %}<p class="flag warning">{{ warning|safe }}</p>{% endif %}
+  {% if group %}<p class="group">{{ group|safe }}</p>{% endif %}
+  {% if entries %}
+  <section class="entries" aria-label="公告与观察">
+    {% for entry in entries %}
+    <article class="bubble" data-tone="{{ entry.tone|safe }}">
+      <header>
+        <h2>{{ entry.label|safe }}</h2>
+        <div class="byline">{{ entry.when|safe }} · {{ entry.author|safe }}</div>
+      </header>
+      {% if entry.tags %}<ul class="tags">{% for tag in entry.tags %}<li>{{ tag|safe }}</li>{% endfor %}</ul>{% endif %}
+      {% if entry.quote %}<blockquote><svg class="quote-icon" viewBox="0 0 16 14" aria-hidden="true"><path fill="currentColor" d="M1 7a5 5 0 0 1 5-5v2a3 3 0 0 0-3 3h3v5H1zm8 0a5 5 0 0 1 5-5v2a3 3 0 0 0-3 3h3v5H9z"/></svg>{{ entry.quote|safe }}</blockquote>{% endif %}
+      {% if entry.original %}<p class="original"><strong>原文</strong>{{ entry.original|safe }}</p>{% endif %}
+      {% if entry.facts %}<dl class="facts">{% for label, value in entry.facts %}<dt>{{ label|safe }}</dt><dd>{{ value|safe }}</dd>{% endfor %}</dl>{% endif %}
+      {% if entry.related %}<p class="related">{% for label, value in entry.related %}{{ label|safe }} {{ value|safe }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if empty %}<p class="empty">{{ empty|safe }}</p>{% endif %}
+  {% if stats %}
+  <dl class="stats">
+    {% for label, value in stats %}<div class="stat"><dt>{{ label|safe }}</dt><dd>{{ value|safe }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  {% if summary %}<p class="summary">{{ summary|safe }}</p>{% endif %}
+  <footer>Data from <a href="{{ site|safe }}">agyresets.com</a></footer>
+</main>
+</body>
+</html>

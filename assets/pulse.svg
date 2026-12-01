@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-labelledby="title">
+  <title id="title">AGY Pulse</title>
+  <rect x="8" y="8" width="51" height="51" rx="15" fill="#26201a"/>
+  <rect x="5" y="5" width="51" height="51" rx="15" fill="#3d6ef5" stroke="#26201a" stroke-width="3"/>
+  <path d="M14 32h8l6-12 6 22 5-13h8" fill="none" stroke="#fffdf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="17" r="4" fill="#ffd84d"/>
+</svg>

@@ -1,0 +1,126 @@
+{
+  "enabled": {
+    "description": "启用主动通知",
+    "type": "bool",
+    "default": true
+  },
+  "notify_reset": {
+    "description": "通知已确认重置",
+    "type": "bool",
+    "default": true
+  },
+  "notify_scheduled": {
+    "description": "通知预定重置承诺",
+    "type": "bool",
+    "default": true
+  },
+  "notify_watch": {
+    "description": "通知重置预警观察",
+    "type": "bool",
+    "default": true
+  },
+  "watch_min_level": {
+    "description": "最低观察级别",
+    "type": "string",
+    "default": "strong",
+    "options": [
+      "strong",
+      "elevated"
+    ]
+  },
+  "send_source_links": {
+    "description": "附带原帖及相关帖链接",
+    "type": "bool",
+    "default": true,
+    "hint": "数据站署名与链接始终显示。"
+  },
+  "query_output": {
+    "description": "查询消息格式",
+    "type": "string",
+    "default": "image",
+    "options": [
+      "image",
+      "text"
+    ]
+  },
+  "notification_output": {
+    "description": "群通知格式",
+    "type": "string",
+    "default": "image",
+    "options": [
+      "image",
+      "text"
+    ]
+  },
+  "translation_mode": {
+    "description": "原帖与说明翻译",
+    "type": "string",
+    "default": "off",
+    "options": [
+      "off",
+      "astrbot_llm",
+      "openai_compatible"
+    ]
+  },
+  "translate_api_base": {
+    "description": "兼容接口地址",
+    "type": "string",
+    "default": "",
+    "hint": "填写含 API 版本的基址，例如 https://your-provider.example/v1，或填写完整 chat/completions URL。"
+  },
+  "translate_api_key": {
+    "description": "兼容接口 API Key",
+    "type": "string",
+    "default": "",
+    "hint": "可留空以使用无需鉴权的接口。",
+    "secret": true
+  },
+  "translate_model": {
+    "description": "兼容接口模型名",
+    "type": "string",
+    "default": ""
+  },
+  "translate_timeout": {
+    "description": "翻译超时（秒）",
+    "type": "float",
+    "default": 8
+  },
+  "show_original_with_translation": {
+    "description": "译文附带原文",
+    "type": "bool",
+    "default": true
+  },
+  "group_mode": {
+    "description": "群名单模式",
+    "type": "string",
+    "default": "whitelist",
+    "options": [
+      "whitelist",
+      "blacklist"
+    ]
+  },
+  "group_ids": {
+    "description": "群号或完整群会话",
+    "type": "list",
+    "default": [],
+    "hint": "例如 123456789 或 platform_id:GroupMessage:123456789。"
+  },
+  "poll_interval": {
+    "description": "轮询间隔（秒）",
+    "type": "int",
+    "default": 120,
+    "hint": "实际间隔最低为 60 秒。"
+  },
+  "utc_offset": {
+    "description": "UTC 时差（小时）",
+    "type": "float",
+    "default": 8,
+    "hint": "支持小数，有效范围 −12 到 +14。"
+  },
+  "proxy": {
+    "description": "显式 HTTP 代理",
+    "type": "string",
+    "default": "",
+    "hint": "留空时由 aiohttp 读取系统环境代理。"
+  }
+}
